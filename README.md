@@ -62,6 +62,40 @@ Failure in roaming security has a diplomatic dimension the rest of security lack
 
 The line I will put my name on: in roaming, prevention is negotiation and detection is defense -- you will never block every abusive message at the edge, so invest equally in knowing, per peer and per operation, exactly what your network answered and why.
 
+## The dialectic: the strongest roaming defense is a real signaling firewall estate -- and its blind spot is the peer's copy
+
+Your signaling firewall enforces your policy on your borders, and that is where its authority ends: every attack in this file that worked did so through a peer whose own filtering was weaker, misconfigured, or absent. The attacker does not attack the strong firewall; they enter through the weakest network that still has a roaming agreement with your partners, because the Diameter routing cloud will happily deliver their forged Update-Location from there. So the control is not your firewall, it is your partners' firewalls -- which you do not own and can only influence through the commercial lever (contract, price, delisting) that most operators never pull. Can you verify a peer's posture? Only with evidence: the test traffic this file describes, exchanged under the roaming agreements' testing clauses, produces per-partner measurements that turn "we assume our partners filter" into a scored table. The dialectic's hard edge: if a partner refuses testing, that refusal is itself the finding, and the commercial question answers itself. The defenders who escape the loop are the ones who treat partner assurance as continuous measurement plus contract enforcement rather than an annual questionnaire that everyone grades themselves on.
+
+## End-to-end trace: one Diameter Update-Location from forged origin to silent answer
+
+Follow the attack and the defender's missed signals together. (1) Entry -- the adversary has a foothold on a GRX-connected element through a peer with weak filtering; their forged Update-Location carries a legitimate visited-network Realm and a spoofed origin host matching that peer's documented naming. (2) Arrival -- the home network's Diameter front-end receives it; the host name is not in the peer's registered host list, but the check that would catch it is on the optional-verification list this quarter. (3) Answer -- the HSS answers with subscriber data; the response routes back through the same permissive path. (4) The silence -- no alert fires anywhere, because volume looks normal for a busy roaming day and the anomaly is per-message, not aggregate. (5) Detection after the fact -- a partner-assurance replay of the same forged origin (authorized, in the test window) reproduces the answer, which converts the incident from hypothetical to evidenced and names the responsible peer hop. (6) Remediation -- the mandatory-verification check flips on, the test is re-run monthly, and the partner's score enters the commercial review. The trace's lesson: the attack succeeded on a check that existed but was not mandatory, and it was discovered only because someone ran the replay.
+
+## Actor tiers on the same weakness
+
+A research team discovers the weakness and publishes; operators read the paper, agree it applies to them, and change nothing for two years -- the paper tier's impact is real but latent. A criminal group with GRX access monetizes location and SMS interception directly, and their footprint is the rented element in a weak-peer country; attribution lands on the peer, not them. A state-tier adversary values the same access for tracking and coercion, and their patience means they touch your subscribers rarely enough to never trip a volume anomaly -- the only signal that catches them is the integrity check, which is why making it mandatory is the difference between compliance and protection.
+
+## Detection artifact: foreign-origin Update-Location volume baseline
+
+```text
+# detection_rule: foreign-origin Update-Location baseline
+# intent: detect forged-origin location queries the filters let through
+DATA:      Diameter S6a/S8 Update-Location records, per visited network
+WINDOW:    30-day per-partner baseline (volume, per-IMSI frequency, hour-of-day)
+MODEL-A:   partner volume outside 4 sigma of baseline -> P3 (bulk anomaly)
+MODEL-B:   IMSI queried by a partner with no current subscriber relationship
+           -> P1 (impossible roaming; forged or stale routing data)
+MODEL-C:   origin host not in the partner's registered host list -> P1
+           (make this check mandatory, not best-effort)
+SUPPRESS:  documented test windows with ticket IDs; MME pool changes with CMDB
+HUNT:      monthly replay of forged-origin test cases per partner; score
+```
+
+
+
+## What I would hunt next
+
+Two threads. First: per-partner integrity scoring as a published index -- aggregating the replay results across the industry (anonymized) would create the market pressure that questionnaires never have, because no operator wants to be the bottom decile on a public board. Both are data-sharing problems wearing engineering costumes, which is the honest description of most roaming security work.
+
 ---
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
