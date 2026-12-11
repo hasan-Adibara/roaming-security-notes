@@ -1,0 +1,20 @@
+# Roaming security -- the foreign-origin Update-Location baseline, built from
+# a synthetic S6a log. No live signaling touches any real network.
+#
+# Recipe (VM or container, reproducible in under 30 minutes):
+#   docker compose up -d s6a
+#   docker compose exec s6a python /lab/hunt.py
+#
+# Swap the fixture for your own export of Diameter S6a logs to re-run the
+# same hunt against a real (authorized) signaling estate.
+
+services:
+  s6a:
+    image: python:3.12-alpine
+    container_name: roaming-hunt
+    working_dir: /lab
+    volumes:
+      - ../v5-poc/roaming-security-notes-poc.py:/lab/hunt.py:ro
+      - ./roaming-security-notes-fixture:/lab/fixture:ro
+    command: >
+      sh -c "python /lab/hunt.py /lab/fixture/s6a.log"
