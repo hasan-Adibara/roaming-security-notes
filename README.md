@@ -119,13 +119,13 @@ v5-lab/roaming-security-notes-lab.yml runs the hunt in a stock python container 
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
 
-## The senior layer
+## Taking it further
 
-### Where it breaks at scale
+### At fleet size
 Home-routed versus local-breakout analysis is the known frame; the senior surface is *the partner estate as attack surface* — the IPX connectivity graph, the per-partner filtering differences, and the contractual security clauses (GSMA MA5.2 and friends) that nobody validates technically. At scale the senior question is: which roaming partner's compromise is this network's compromise, and what does the answer cost.
 
 ### The advanced variant
 Three lines past the S8 analysis: *per-partner validation* (the filtering that the newest partner's setup engineer actually deployed versus the contract's schedule — test or verify each interconnect independently, because they diverge), *the IoT/roaming-SIM estate* (the MVNOs and eSIM fleets that roam into your network with credentials your fraud systems treat as trusted — their compromise is your problem), and *the breakout decision review* (local breakout reduces latency and multiplies the exposure surface — audit each breakout decision against the visited network's actual security posture, which you cannot see, which is the point). The advanced output feeds both security and commercial teams.
 
-### The hand-off
+### The neighboring repos
 The interconnect filtering economics is `ss7-diameter-security-notes`; the core segmentation that receives roaming traffic is `telecom-core-segmentation`; the subscriber-identity trust frame is `lte-security-assessment`.
